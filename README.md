@@ -1,35 +1,128 @@
 # order_in_qr
 
-Aplikasi pemesanan restoran berbasis QR untuk kasir dan operasional harian.
+Aplikasi kasir/restoran berbasis QR untuk mendukung operasional harian restoran.
+Aplikasi ini dikembangkan menggunakan Flutter dan digunakan oleh admin/kasir,
+sementara pelanggan melakukan pemesanan melalui website yang diakses dari QR pada meja.
 
-## Fitur Utama
+Project ini dibuat sebagai bagian dari **Ujian Akhir Semester (UAS)**
+mata kuliah **Pengembangan Aplikasi Perangkat Bergerak (PAPB)**.
 
-- Manajemen menu (tambah, edit, nonaktif, sampah, hapus permanen)
-- Manajemen meja dan QR
-- Order realtime dan status pesanan
-- Laporan penjualan harian/mingguan/bulanan
+---
+
+## Gambaran Umum Sistem
+
+Sistem terdiri dari dua bagian utama:
+
+1. **Aplikasi Kasir (Flutter)**  
+   Digunakan oleh admin/kasir untuk mengelola menu, meja, order, pembayaran,
+   laporan, dan notifikasi.
+
+2. **Website Pemesanan Pelanggan (Pendukung)**  
+   Digunakan oleh pelanggan untuk melakukan pemesanan melalui QR meja tanpa
+   perlu instalasi aplikasi.
+
+### Alur Singkat Sistem
+
+1. Admin membuat data meja melalui aplikasi kasir.
+2. Sistem otomatis menghasilkan QR untuk setiap meja.
+3. QR mengarah ke website pemesanan pelanggan.
+4. Pelanggan melakukan pemesanan melalui website.
+5. Order masuk realtime ke aplikasi kasir.
+6. Kasir memproses pembayaran dan memantau status pesanan.
+7. Laporan penjualan tersedia otomatis.
+
+---
+
+## Repository dan Demo
+
+- **Aplikasi Kasir (Flutter / PAPB)**  
+  https://github.com/ridztzy/order_in_qr
+
+- **Web Pemesanan Pelanggan (Pendukung)**  
+  https://github.com/ridztzy/OrderinQR
+
+- **Demo Website Pemesanan Pelanggan**  
+  https://orderinqr.vercel.app/r/sayang-1766450731358/t/0606c35b-8fdc-4e3b-846f-8c65e397d317
+
+  https://orderinqr.vercel.app
+
+---
+
+## Fitur Utama Aplikasi Kasir
+
+### Manajemen Menu
+
+- Tambah menu
+- Edit menu
+- Nonaktifkan menu
+- Pindahkan ke sampah
+- Hapus permanen
+
+### Manajemen Meja dan QR
+
+- Membuat meja
+- Generate QR otomatis
+- Edit meja
+- Nonaktifkan dan pulihkan meja
+
+### Order
+
+- Order realtime
+- Detail order
+- Status pesanan
+- Scan token pembayaran
+
+### Laporan
+
+- Ringkasan omzet
+- Jumlah order
+- Item terjual
+- Grafik penjualan harian, mingguan, dan bulanan
+
+### Lainnya
+
 - Notifikasi internal
+- Pengelolaan pengaturan aplikasi
 
-## Mulai Cepat (Jalankan Project)
+---
+
+## Teknologi yang Digunakan
+
+- **Flutter** - Aplikasi kasir
+- **Riverpod** - State management
+- **Supabase** - Database dan realtime service
+- **Mobile Scanner** - Scan pembayaran / token
+
+---
+
+## Mulai Cepat (Menjalankan Project)
 
 ```bash
 flutter pub get
 flutter run
 ```
 
+---
+
 ## Struktur Folder (Ringkas)
 
-- lib/features/menu
-- lib/features/tables
-- lib/features/orders
-- lib/features/reports
-- lib/features/notifications
-- lib/features/settings
-- lib/core
+```
+lib/
+├── core/
+├── features/
+│   ├── menu/
+│   ├── tables/
+│   ├── orders/
+│   ├── reports/
+│   ├── notifications/
+│   └── settings/
+```
 
-## Langkah Awal: Install Flutter di VS Code (Tanpa Download Manual)
+---
 
-Panduan ini menjelaskan cara install Flutter langsung dari VS Code menggunakan Extension, tanpa download SDK manual.
+## Langkah Awal: Install Flutter di VS Code (Tanpa Download SDK Manual)
+
+Panduan ini menjelaskan cara install Flutter langsung dari VS Code menggunakan Extension.
 
 ### Persyaratan
 
@@ -37,48 +130,45 @@ Panduan ini menjelaskan cara install Flutter langsung dari VS Code menggunakan E
 - Visual Studio Code sudah terinstall
 - Koneksi internet
 
-### 1. Install Flutter Extension di VS Code
+### 1. Install Flutter Extension
 
 1. Buka VS Code
 2. Tekan `Ctrl + Shift + X`
 3. Cari Flutter
-4. Install extension Flutter (by Dart-Code)
+4. Install extension Flutter (by Dart-Code)  
    Dart akan terinstall otomatis
 
-### 2. Install Flutter SDK Otomatis (Recommended)
+### 2. Install Flutter SDK Otomatis
 
 1. Tekan `Ctrl + Shift + P`
-2. Ketik dan pilih:
+2. Pilih:
 
-   ```
-   Flutter: New Project
-   ```
+```
+Flutter: New Project
+```
 
 3. Pilih Application
 4. Saat muncul popup:
 
-   ```
-   Flutter SDK not found
-   ```
+```
+Flutter SDK not found
+```
 
-   klik Download SDK
+klik Download SDK
 
 VS Code akan:
+
 - Download Flutter SDK
 - Setup PATH otomatis
 - Konfigurasi Dart dan Flutter
 
-Tunggu sampai selesai (tergantung internet)
-
 ### 3. Cek Instalasi Flutter
-
-Buka terminal di VS Code lalu jalankan:
 
 ```bash
 flutter doctor
 ```
 
-Pastikan Flutter dan Dart sudah OK.
+Pastikan Flutter dan Dart sudah terkonfigurasi dengan baik.
 
 ### 4. Setup Emulator atau Device
 
@@ -88,7 +178,7 @@ Pastikan Flutter dan Dart sudah OK.
 2. Install Android SDK dan Android Emulator
 3. Buat Virtual Device (AVD)
 
-#### HP Android (Opsional)
+#### Perangkat Android (Opsional)
 
 - Aktifkan Developer Options
 - Aktifkan USB Debugging
@@ -100,13 +190,7 @@ Cek device:
 flutter devices
 ```
 
-### 5. Jalankan Project Flutter
-
-```bash
-flutter run
-```
-
-Atau klik tombol Run di VS Code.
+---
 
 ## Perintah Flutter Penting
 
@@ -117,7 +201,20 @@ flutter pub get
 flutter clean
 ```
 
+---
+
+## Catatan
+
+- Repository aplikasi kasir (Flutter) merupakan fokus utama penilaian PAPB.
+- Website pemesanan pelanggan berfungsi sebagai pendukung sistem.
+- Source code pada repository GitHub sesuai dengan project yang dikumpulkan
+  dalam file .rar.
+
+---
+
 ## Referensi
 
-- Flutter Extension: https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
-- Flutter Docs: https://docs.flutter.dev
+- Flutter Extension  
+  https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
+- Flutter Documentation  
+  https://docs.flutter.dev
