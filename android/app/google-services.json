@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "504163341220",
+    "project_id": "orderinqr",
+    "storage_bucket": "orderinqr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:504163341220:android:b748e6f1b368efe4436731",
+        "android_client_info": {
+          "package_name": "com.example.order_in_qr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXflvWBC4fSZRS-QtjE3lFZf2RvDjHgGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
